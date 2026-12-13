@@ -145,7 +145,7 @@ app.post("/api/items/:kind", auth, admin, chk, (req, res) => (s(req.body.name) ?
 app.put("/api/items/:kind/:id", auth, admin, chk, (req, res) => (s(req.body.name) ? res.json({ id: String(writeItem(req.params.kind, +req.params.id, req.body)) }) : bad(res, "req")));
 app.delete("/api/items/:kind/:id", auth, admin, chk, (req, res) => { db.prepare("delete from items where id=? and kind=?").run(+req.params.id, req.params.kind); res.json({ ok: 1 }); });
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 app.use("/api", (req, res) => bad(res, "notfound", 404));
 app.use((e, req, res, next) => bad(res, "bad"));
 app.listen(process.env.PORT || 3000, () => console.log("Maâlma platform on http://localhost:" + (process.env.PORT || 3000)));
